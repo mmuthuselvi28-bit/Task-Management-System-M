@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lexi Task Manager</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f5fc;
+    color: #29213b;
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #7042b9;
+}
+
+header span {
+    color: #7042b9;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #777;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #e7e0f0;
+}
+
+.stat-card h3 {
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #7042b9;
+}
+
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #e7e0f0;
+    margin-bottom: 30px;
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #7042b9;
+}
+
+.add-btn {
+    background: #7042b9;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #512b91;
+}
+
+.task-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #e7e0f0;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filters input {
+    max-width: 250px;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.task h3 {
+    margin-bottom: 7px;
+}
+
+.task p {
+    color: #777;
+    font-size: 13px;
+}
+
+.completed h3 {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.priority {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.High {
+    background: #ffe0e0;
+    color: #d32f2f;
+}
+
+.Medium {
+    background: #fff0d2;
+    color: #b87900;
+}
+
+.Low {
+    background: #dff5e6;
+    color: #248346;
+}
+
+.actions {
+    display: flex;
+    gap: 7px;
+}
+
+.actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+}
+
+.done-btn {
+    background: #28a745;
+}
+
+.edit-btn {
+    background: #7042b9;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #999;
+}
+
+footer {
+    background: #29213b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+@media(max-width:700px) {
+    .form-group {
+        grid-template-columns: 1fr;
+    }
+
+    .task-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .task {
+        align-items: flex-start;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Lexi Task Manager</div>
+    <span>Stay Organized ✨</span>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Task Management Dashboard</h1>
+        <p>Manage your daily activities and complete your goals.</p>
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Tasks</h3>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed Tasks</h3>
+            <h2 id="completed">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Tasks</h3>
+            <h2 id="pending">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completion Rate</h3>
+            <h2 id="rate">0%</h2>
+        </div>
+
+    </div>
+
+    <!-- ADD TASK -->
+
+    <div class="form-card">
+
+        <h2 id="form-title">➕ Add New Task</h2>
+
+        <form id="taskForm">
+
+            <div class="form-group">
+
+                <input type="text" id="taskName"
+                placeholder="Enter task name..." required>
+
+                <select id="priority">
+                    <option value="High">High Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+                <input type="date" id="dueDate" required>
+
+            </div>
+
+            <button type="submit" class="add-btn" id="submitBtn">
+                Add Task
+            </button>
+
+            <button type="button" class="add-btn"
+            id="cancelBtn" onclick="cancelEdit()"
+            style="display:none;background:#777">
+                Cancel
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- TASK LIST -->
+
+    <div class="task-section">
+
+        <div class="task-header">
+            <h2>📋 My Tasks</h2>
+        </div>
+
+        <div class="filters">
+
+            <input type="text" id="search"
+            placeholder="Search tasks..." oninput="displayTasks()">
+
+            <select id="filter" onchange="displayTasks()">
+                <option value="All">All Tasks</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+        </div>
+
+        <div id="taskList"></div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Lexi Task Manager | All Rights Reserved</p>
+</footer>
+
+<script>
+
+// LOAD SAVED TASKS
+
+let tasks = JSON.parse(localStorage.getItem("lexiTasks")) || [];
+
+let editingId = null;
+
+// SAVE TASKS
+
+function saveTasks() {
+    localStorage.setItem("lexiTasks", JSON.stringify(tasks));
+}
+
+// ADD OR UPDATE TASK
+
+document.getElementById("taskForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("taskName").value.trim();
+    const priority = document.getElementById("priority").value;
+    const dueDate = document.getElementById("dueDate").value;
+
+    if (!name || !dueDate) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    if (editingId !== null) {
+
+        const task = tasks.find(t => t.id === editingId);
+
+        task.name = name;
+        task.priority = priority;
+        task.dueDate = dueDate;
+
+        alert("Task updated successfully!");
+
+        editingId = null;
+
+    } else {
+
+        const newTask = {
+            id: Date.now(),
+            name: name,
+            priority: priority,
+            dueDate: dueDate,
+            completed: false
+        };
+
+        tasks.push(newTask);
+
+        alert("New task added successfully!");
+
+    }
+
+    saveTasks();
+    this.reset();
+
+    document.getElementById("form-title").innerText = "➕ Add New Task";
+    document.getElementById("submitBtn").innerText = "Add Task";
+    document.getElementById("cancelBtn").style.display = "none";
+
+    document.getElementById("priority").value = "Medium";
+
+    displayTasks();
+    updateDashboard();
+
+});
+
+// DISPLAY TASKS
+
+function displayTasks() {
+
+    const list = document.getElementById("taskList");
+
+    const search = document.getElementById("search").value.toLowerCase();
+
+    const filter = document.getElementById("filter").value;
+
+    const filteredTasks = tasks.filter(task => {
+
+        const matchesSearch = task.name.toLowerCase().includes(search);
+
+        const matchesFilter =
+            filter === "All" ||
+            (filter === "Completed" && task.completed) ||
+            (filter === "Pending" && !task.completed);
+
+        return matchesSearch && matchesFilter;
+
+    });
+
+    if (filteredTasks.length === 0) {
+        list.innerHTML = '<div class="empty">No tasks found! 🎯</div>';
+        return;
+    }
+
+    list.innerHTML = filteredTasks.map(task => `
+
+        <div class="task ${task.completed ? "completed" : ""}">
+
+            <div class="task-left">
+
+                <input type="checkbox"
+                style="width:18px;height:18px;cursor:pointer"
+                ${task.completed ? "checked" : ""}
+                onchange="toggleTask(${task.id})">
+
+                <div>
+                    <h3>${escapeHTML(task.name)}</h3>
+
+                    <p>Due Date: ${task.dueDate}</p>
+
+                    <span class="priority ${task.priority}">
+                        ${task.priority} Priority
+                    </span>
+
+                    <p>${task.completed ? "Completed ✓" : "Pending"}</p>
+                </div>
+
+            </div>
+
+            <div class="actions">
+
+                <button class="edit-btn"
+                onclick="editTask(${task.id})">Edit</button>
+
+                <button class="delete-btn"
+                onclick="deleteTask(${task.id})">Delete</button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+// PREVENT HTML INJECTION IN TASK NAMES
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// COMPLETE TASK
+
+function toggleTask(id) {
+
+    const task = tasks.find(t => t.id === id);
+
+    task.completed = !task.completed;
+
+    saveTasks();
+    displayTasks();
+    updateDashboard();
+
+}
+
+// EDIT TASK
+
+function editTask(id) {
+
+    const task = tasks.find(t => t.id === id);
+
+    document.getElementById("taskName").value = task.name;
+    document.getElementById("priority").value = task.priority;
+    document.getElementById("dueDate").value = task.dueDate;
+
+    editingId = id;
+
+    document.getElementById("form-title").innerText = "✏️ Edit Task";
+    document.getElementById("submitBtn").innerText = "Update Task";
+    document.getElementById("cancelBtn").style.display = "inline-block";
+
+    document.querySelector(".form-card").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// CANCEL EDIT
+
+function cancelEdit() {
+
+    editingId = null;
+
+    document.getElementById("taskForm").reset();
+
+    document.getElementById("form-title").innerText = "➕ Add New Task";
+    document.getElementById("submitBtn").innerText = "Add Task";
+    document.getElementById("cancelBtn").style.display = "none";
+
+}
+
+// DELETE TASK
+
+function deleteTask(id) {
+
+    if (confirm("Are you sure you want to delete this task?")) {
+
+        tasks = tasks.filter(t => t.id !== id);
+
+        if (editingId === id) {
+            cancelEdit();
+        }
+
+        saveTasks();
+        displayTasks();
+        updateDashboard();
+
+    }
+
+}
+
+// UPDATE DASHBOARD
+
+function updateDashboard() {
+
+    const total = tasks.length;
+
+    const completed = tasks.filter(t => t.completed).length;
+
+    const pending = total - completed;
+
+    const rate = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("total").innerText = total;
+
+    document.getElementById("completed").innerText = completed;
+
+    document.getElementById("pending").innerText = pending;
+
+    document.getElementById("rate").innerText = rate + "%";
+
+}
+
+// INITIALIZE
+
+displayTasks();
+updateDashboard();
+
+</script>
+
+</body>
+</html>
